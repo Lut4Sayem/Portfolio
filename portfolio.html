@@ -111,40 +111,60 @@
               <div class="project-card">
                 <img class="project-shot" src="images/projects/kenning.webp" alt="Kenning home screen with team spaces and pages" loading="lazy" />
                 <h4>Kenning: team pages and live whiteboards <span class="project-status">v1.0</span></h4>
-                <p>A shared wiki and Excalidraw whiteboard for student project teams. Several people edit a page or board at once with live cursors, offline edits merge on reconnect, and search works in Bangla and English. An optional AI assistant answers questions from a space's pages and cites its sources. Deployed on an Azure VM by GitHub Actions.</p>
-                <div class="project-tags"><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>Yjs</span><span>MongoDB Atlas</span><span>Docker</span><span>Azure</span></div>
-                <div class="project-links"><a href="https://knowledgeforge-lrs.eastasia.cloudapp.azure.com" target="_blank" rel="noopener">Live site</a> &middot; <a href="https://github.com/Lut4Sayem/kenning" target="_blank" rel="noopener">GitHub</a></div>
+                <div class="project-details">
+                  <div>
+                    <p>A shared wiki and Excalidraw whiteboard for student project teams. Several people edit a page or board at once with live cursors, offline edits merge on reconnect, and search works in Bangla and English. An optional AI assistant answers questions from a space's pages and cites its sources. Deployed on an Azure VM by GitHub Actions.</p>
+                    <div class="project-tags"><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>Yjs</span><span>MongoDB Atlas</span><span>Docker</span><span>Azure</span></div>
+                  </div>
+                </div>
+                <div class="project-links"><button type="button" class="details-toggle" aria-expanded="false">Details</button><a href="https://knowledgeforge-lrs.eastasia.cloudapp.azure.com" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Lut4Sayem/kenning" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <div class="project-card">
                 <img class="project-shot" src="images/projects/rag-r5.svg" alt="Bar chart: Recall@5 rises from 0.78 to 0.91 across four retrieval setups" loading="lazy" />
                 <h4>Bangla RAG Bench</h4>
-                <p>Where does Bangla lose in retrieval-augmented QA: search or answering? I reproduced the NCTBench benchmark, found and fixed a fusion bug, and tuned hybrid search from 0.78 to 0.90 Recall@5. A fine-tuned e5-small (118M) lifted Bangla Recall@5 from 0.73 to 0.85. Generation tests with Qwen3-8B show the remaining gap is in answering, not search.</p>
-                <div class="project-tags"><span>Python</span><span>BM25</span><span>bge-m3</span><span>Fine-tuning</span><span>Rerankers</span><span>vLLM</span><span>Kaggle</span></div>
-                <div class="project-links"><a href="https://github.com/Lut4Sayem/bangla-rag-bench" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://github.com/Lut4Sayem/bangla-rag-bench/blob/main/REPORT.md" target="_blank" rel="noopener">Report</a> &middot; <a href="https://www.kaggle.com/code/lutfurrahmanlr/bangla-rag-bench" target="_blank" rel="noopener">Kaggle notebook</a></div>
+                <div class="project-details">
+                  <div>
+                    <p>Where does Bangla lose in retrieval-augmented QA: search or answering? I reproduced the NCTBench benchmark, found and fixed a fusion bug, and tuned hybrid search from 0.78 to 0.90 Recall@5. A fine-tuned e5-small (118M) lifted Bangla Recall@5 from 0.73 to 0.85. Generation tests with Qwen3-8B show the remaining gap is in answering, not search.</p>
+                    <div class="project-tags"><span>Python</span><span>BM25</span><span>bge-m3</span><span>Fine-tuning</span><span>Rerankers</span><span>vLLM</span><span>Kaggle</span></div>
+                  </div>
+                </div>
+                <div class="project-links"><button type="button" class="details-toggle" aria-expanded="false">Details</button><a href="https://github.com/Lut4Sayem/bangla-rag-bench" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Lut4Sayem/bangla-rag-bench/blob/main/REPORT.md" target="_blank" rel="noopener">Report</a><a href="https://www.kaggle.com/code/lutfurrahmanlr/bangla-rag-bench" target="_blank" rel="noopener">Kaggle</a></div>
               </div>
               <div class="project-card">
                 
                 <img class="project-shot" src="images/projects/gym.webp" alt="IRONHOUSE Gym admin dashboard with member, trainer, equipment and revenue stats" loading="lazy" />
                 <h4>IRONHOUSE Gym: gym management system</h4>
-                <p>A gym system with dashboards for admin, receptionist, trainer and member: memberships and renewals, check-in, receipts, equipment, staff, enquiries and reports.</p>
-                <div class="project-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
-                <div class="project-links"><a href="https://ironhousegym.freedev.app" target="_blank" rel="noopener">Live demo</a> &middot; <a href="https://github.com/Lut4Sayem/gym_management_system" target="_blank" rel="noopener">GitHub</a></div>
+                <div class="project-details">
+                  <div>
+                    <p>A gym system with dashboards for admin, receptionist, trainer and member: memberships and renewals, check-in, receipts, equipment, staff, enquiries and reports.</p>
+                    <div class="project-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
+                  </div>
+                </div>
+                <div class="project-links"><button type="button" class="details-toggle" aria-expanded="false">Details</button><a href="https://ironhousegym.freedev.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Lut4Sayem/gym_management_system" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <div class="project-card">
                 
                 <img class="project-shot" src="images/projects/hollywood.webp" alt="Hollywood Car Workshop home page with the appointment booking form" loading="lazy" />
                 <h4>Hollywood Car Workshop</h4>
-                <p>Appointment booking with live mechanic availability over AJAX, no double bookings, a 4-per-mechanic daily cap, and an admin panel.</p>
-                <div class="project-tags"><span>PHP</span><span>MySQL</span><span>AJAX</span></div>
-                <div class="project-links"><a href="https://hollywoodcarworkshop.free.nf" target="_blank" rel="noopener">Live demo</a> &middot; <a href="https://github.com/Lut4Sayem/Hollywood-Car-Workshop" target="_blank" rel="noopener">GitHub</a></div>
+                <div class="project-details">
+                  <div>
+                    <p>Appointment booking with live mechanic availability over AJAX, no double bookings, a 4-per-mechanic daily cap, and an admin panel.</p>
+                    <div class="project-tags"><span>PHP</span><span>MySQL</span><span>AJAX</span></div>
+                  </div>
+                </div>
+                <div class="project-links"><button type="button" class="details-toggle" aria-expanded="false">Details</button><a href="https://hollywoodcarworkshop.free.nf" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Lut4Sayem/Hollywood-Car-Workshop" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <div class="project-card">
                 
                 <img class="project-shot" src="images/projects/checkinn.webp" alt="CheckInn hotel home page with a room search bar" loading="lazy" />
                 <h4>CheckInn: hotel management (team project)</h4>
-                <p>A MERN hotel booking platform with JWT auth, three user roles (admin, staff, customer), booking-conflict detection and one-click demo logins for each role.</p>
-                <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
-                <div class="project-links"><a href="https://check-inn-a-hotel-management-system.vercel.app" target="_blank" rel="noopener">Live demo</a> &middot; <a href="https://github.com/Lut4Sayem/CheckInn-A-Hotel-Management-System" target="_blank" rel="noopener">GitHub</a></div>
+                <div class="project-details">
+                  <div>
+                    <p>A MERN hotel booking platform with JWT auth, three user roles (admin, staff, customer), booking-conflict detection and one-click demo logins for each role.</p>
+                    <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
+                  </div>
+                </div>
+                <div class="project-links"><button type="button" class="details-toggle" aria-expanded="false">Details</button><a href="https://check-inn-a-hotel-management-system.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Lut4Sayem/CheckInn-A-Hotel-Management-System" target="_blank" rel="noopener">GitHub</a></div>
               </div>
 
             </div>
@@ -225,6 +245,16 @@
       toggle.addEventListener("change", () => {
         document.body.classList.toggle("light-mode");
         localStorage.setItem("theme", toggle.checked ? "light" : "dark");
+      });
+    </script>
+    <script>
+      // Hover opens cards on mouse devices (CSS); this button opens them on touch and keyboard.
+      document.querySelectorAll(".details-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const open = btn.closest(".project-card").classList.toggle("open");
+          btn.setAttribute("aria-expanded", open);
+          btn.textContent = open ? "Hide details" : "Details";
+        });
       });
     </script>
   </body>
