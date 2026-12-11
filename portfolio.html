@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MD. Lutfur Rahman (Sayem): Computer Science student at BRAC University building full-stack apps and ML research on Bangla retrieval and IoT intrusion detection." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Portfolio - MD. LUTFUR RAHMAN" />
+    <meta property="og:description" content="MD. Lutfur Rahman (Sayem): Computer Science student at BRAC University building full-stack apps and ML research on Bangla retrieval and IoT intrusion detection." />
+    <meta property="og:url" content="https://lutfur-rahman-sayem.netlify.app/portfolio.html" />
+    <meta property="og:image" content="https://lutfur-rahman-sayem.netlify.app/images/sayem2.jpeg" />
     <title>Portfolio - MD. LUTFUR RAHMAN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,6 +37,10 @@
         <ul class="sidebar-info">
           <li>
             <img src="images/svgs/twake-mail.svg" alt="Email" />
+            <span>lutfursayem09@gmail.com</span>
+          </li>
+          <li>
+            <img src="images/svgs/twake-mail.svg" alt="University email" />
             <span>md.lutfur.rahman@g.bracu.ac.bd</span>
           </li>
           <li>
@@ -99,102 +109,46 @@
 
             <div class="project-grid">
               <div class="project-card">
+                <img class="project-shot" src="images/projects/kenning.webp" alt="Kenning home screen with team spaces and pages" loading="lazy" />
+                <h4>Kenning: team pages and live whiteboards <span class="project-status">v1.0</span></h4>
+                <p>A shared wiki and Excalidraw whiteboard for student project teams. Several people edit a page or board at once with live cursors, offline edits merge on reconnect, and search works in Bangla and English. An optional AI assistant answers questions from a space's pages and cites its sources. Deployed on an Azure VM by GitHub Actions.</p>
+                <div class="project-tags"><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>Yjs</span><span>MongoDB Atlas</span><span>Docker</span><span>Azure</span></div>
+                <div class="project-links"><a href="https://knowledgeforge-lrs.eastasia.cloudapp.azure.com" target="_blank" rel="noopener">Live site</a> &middot; <a href="https://github.com/Lut4Sayem/kenning" target="_blank" rel="noopener">GitHub</a></div>
+              </div>
+              <div class="project-card">
+                <img class="project-shot" src="images/projects/rag-r5.svg" alt="Bar chart: Recall@5 rises from 0.78 to 0.91 across four retrieval setups" loading="lazy" />
+                <h4>Bangla RAG Bench</h4>
+                <p>Where does Bangla lose in retrieval-augmented QA: search or answering? I reproduced the NCTBench benchmark, found and fixed a fusion bug, and tuned hybrid search from 0.78 to 0.90 Recall@5. A fine-tuned e5-small (118M) lifted Bangla Recall@5 from 0.73 to 0.85. Generation tests with Qwen3-8B show the remaining gap is in answering, not search.</p>
+                <div class="project-tags"><span>Python</span><span>BM25</span><span>bge-m3</span><span>Fine-tuning</span><span>Rerankers</span><span>vLLM</span><span>Kaggle</span></div>
+                <div class="project-links"><a href="https://github.com/Lut4Sayem/bangla-rag-bench" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://github.com/Lut4Sayem/bangla-rag-bench/blob/main/REPORT.md" target="_blank" rel="noopener">Report</a> &middot; <a href="https://www.kaggle.com/code/lutfurrahmanlr/bangla-rag-bench" target="_blank" rel="noopener">Kaggle notebook</a></div>
+              </div>
+              <div class="project-card">
+                
                 <h4>Gym Management System</h4>
-                <p>
-                  A web-based system built to manage users, memberships,
-                  equipment, and receipts with role-based dashboards for Admin,
-                  Receptionist, Trainer, and Member.
-                </p>
-                <div class="project-tags">
-                  <span>PHP</span>
-                  <span>MySQL</span>
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>JS</span>
-                </div>
-                <a
-                  href="https://github.com/Lut4Sayem/gym_management_system"
-                  target="_blank"
-                  rel="noopener"
-                  >View on GitHub</a
-                >
-              </div>
-
-              <div class="project-card">
-                <h4>CheckInn — Hotel Management System</h4>
-                <p>
-                  A full-stack MERN hotel management system with role-based
-                  access control for admins, staff, and customers following MVC
-                  architecture.
-                </p>
-                <div class="project-tags">
-                  <span>React</span>
-                  <span>Node.js</span>
-                  <span>Express</span>
-                  <span>MongoDB</span>
-                  <span>JWT</span>
-                  <span>Vite</span>
-                </div>
-                <a
-                  href="https://github.com/shimla50/CheckInn-A-Hotel-Management-System"
-                  target="_blank"
-                  rel="noopener"
-                  >View on GitHub</a
-                >
+                <p>A web system for memberships, equipment and receipts, with separate dashboards for admin, receptionist, trainer and member.</p>
+                <div class="project-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
+                <div class="project-links"><a href="https://github.com/Lut4Sayem/gym_management_system" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <div class="project-card">
-                <h4>KnowledgeForge — Collaborative Knowledge Platform</h4>
-                <p>
-                  A knowledge-management platform for teams: shared workspaces,
-                  versioned documents with restore, role-based membership
-                  (admin, editor, viewer), invite links, and activity logs.
-                </p>
-                <div class="project-tags">
-                  <span>Java 17</span>
-                  <span>Spring Boot</span>
-                  <span>Spring Security</span>
-                  <span>MongoDB Atlas</span>
-                  <span>Docker</span>
-                </div>
-                <a
-                  href="https://knowledgeforge-ai-1.onrender.com"
-                  target="_blank"
-                  rel="noopener"
-                  >Live Demo</a
-                >
-                <a
-                  href="https://github.com/Lut4Sayem/knowledgeforge-ai"
-                  target="_blank"
-                  rel="noopener"
-                  >View on GitHub</a
-                >
-              </div>
-
-              <div class="project-card">
+                
                 <h4>Hollywood Car Workshop</h4>
-                <p>
-                  An appointment booking system with live mechanic availability
-                  (AJAX), no duplicate bookings, a 4-per-mechanic daily cap, and
-                  an admin panel for managing appointments.
-                </p>
-                <div class="project-tags">
-                  <span>PHP</span>
-                  <span>MySQL</span>
-                  <span>JavaScript</span>
-                  <span>AJAX</span>
-                </div>
-                <a
-                  href="https://hollywoodworkshop.page.gd/"
-                  target="_blank"
-                  rel="noopener"
-                  >Live Demo</a
-                >
-                <a
-                  href="https://github.com/Lut4Sayem/Hollywood-Car-Workshop"
-                  target="_blank"
-                  rel="noopener"
-                  >View on GitHub</a
-                >
+                <p>Appointment booking with live mechanic availability over AJAX, no double bookings, a 4-per-mechanic daily cap, and an admin panel.</p>
+                <div class="project-tags"><span>PHP</span><span>MySQL</span><span>AJAX</span></div>
+                <div class="project-links"><a href="https://hollywoodworkshop.page.gd/" target="_blank" rel="noopener">Live demo</a> &middot; <a href="https://github.com/Lut4Sayem/Hollywood-Car-Workshop" target="_blank" rel="noopener">GitHub</a></div>
+              </div>
+              <div class="project-card">
+                
+                <h4>CheckInn: hotel management (team project)</h4>
+                <p>A MERN hotel booking platform with JWT auth, three user roles (admin, staff, customer) and booking-conflict detection.</p>
+                <div class="project-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span></div>
+                <div class="project-links"><a href="https://github.com/shimla50/CheckInn-A-Hotel-Management-System" target="_blank" rel="noopener">GitHub</a></div>
+              </div>
+              <div class="project-card">
+                
+                <h4>MinimalLauncher</h4>
+                <p>A minimalist Android home-screen launcher that keeps the phone distraction-free.</p>
+                <div class="project-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Android</span></div>
+                <div class="project-links"><a href="https://github.com/Lut4Sayem/MinimalLauncher" target="_blank" rel="noopener">GitHub</a></div>
               </div>
             </div>
           </section>
