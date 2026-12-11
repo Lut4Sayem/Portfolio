@@ -1294,3 +1294,9 @@ body.light-mode .slider {
 .selected-projects a {
     color: var(--accent);
 }
+
+.form-status {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}

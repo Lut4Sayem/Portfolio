@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MD. Lutfur Rahman (Sayem): Computer Science student at BRAC University building full-stack apps and ML research on Bangla retrieval and IoT intrusion detection." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact - MD. LUTFUR RAHMAN" />
+    <meta property="og:description" content="MD. Lutfur Rahman (Sayem): Computer Science student at BRAC University building full-stack apps and ML research on Bangla retrieval and IoT intrusion detection." />
+    <meta property="og:url" content="https://lutfur-rahman-sayem.netlify.app/contact.html" />
+    <meta property="og:image" content="https://lutfur-rahman-sayem.netlify.app/images/sayem2.jpeg" />
     <title>Contact - MD. LUTFUR RAHMAN</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -147,6 +153,7 @@
               </div>
 
               <button type="submit" class="form-submit">Send Message</button>
+              <p id="form-status" class="form-status" role="status"></p>
             </form>
           </section>
         </main>
@@ -184,6 +191,7 @@
       emailjs.init("DFsAqwB8-vUhWuV8i");
 
       const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -191,11 +199,11 @@
         emailjs
           .sendForm("service_ap38crx", "template_7v5b98f", this)
           .then(() => {
-            alert("✅ Message sent successfully!");
+            status.textContent = "Thanks! Your message was sent.";
             form.reset();
           })
           .catch((error) => {
-            alert("❌ Failed to send message. Please try again.");
+            status.textContent = "Sorry, the message failed to send. Please try again or email me directly.";
             console.error("EmailJS Error:", error);
           });
       });
