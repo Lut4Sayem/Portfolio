@@ -1300,3 +1300,64 @@ body.light-mode .slider {
     color: var(--text-secondary);
     font-size: 0.9rem;
 }
+
+/* Fold-out project cards: details hidden until hover or the Details button */
+.project-grid {
+    align-items: start;
+}
+
+.project-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+
+.project-details > div {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.project-card.open .project-details {
+    grid-template-rows: 1fr;
+}
+
+@media (hover: hover) {
+    .project-card:hover .project-details,
+    .project-card:focus-within .project-details {
+        grid-template-rows: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-details {
+        transition: none;
+    }
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-card .project-links a,
+.details-toggle {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.project-card .project-links a:hover,
+.details-toggle:hover {
+    background-color: rgba(245, 158, 11, 0.12);
+    text-decoration: none;
+}
