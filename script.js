@@ -62,7 +62,7 @@ if (repoList) {
   fetch("https://api.github.com/users/Lut4Sayem/repos?sort=pushed&per_page=20")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((repos) => {
-      const items = repos.filter((r) => !r.fork && !r.archived && !["Lut4Sayem", "Portfolio"].includes(r.name)).slice(0, 4);
+      const items = repos.filter((r) => !r.fork && !r.archived && !["Lut4Sayem", "Portfolio"].includes(r.name)).slice(0, 2);
       if (!items.length) return;
       repoList.replaceChildren(
         ...items.map((r) => {
