@@ -90,7 +90,7 @@ if (repoList) {
     .catch(() => {}); // keep the "See my repositories" link
 }
 
-// Now listening: one YouTube mix per time slot (Dhaka time). The current slot loads in the frame; clicking any slot plays it.
+// Now listening: one YouTube mix per time slot (Dhaka time); only the current slot is shown, the schedule stays hidden.
 const player = document.querySelector("[data-player]");
 const nowPlaying = document.querySelector("[data-now-playing]");
 const slots = [...document.querySelectorAll("[data-playlist] .track")];
@@ -106,12 +106,11 @@ function loadSlot(t, autoplay) {
   player.hidden = false;
 }
 if (slots.length) {
-  slots.forEach((t) => t.addEventListener("click", () => loadSlot(t, true)));
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Dhaka" }).format(new Date()));
   const current = slots.find((t) => hour >= +t.dataset.from && hour < +t.dataset.to);
   if (current) {
     current.classList.add("current");
-    nowPlaying.textContent = "Playing around this hour in Dhaka: " + current.querySelector(".track-title").textContent;
+    nowPlaying.textContent = current.querySelector(".track-title").textContent + " \u00b7 " + current.querySelector(".track-artist").textContent;
     loadSlot(current, false);
   }
 }
