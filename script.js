@@ -110,7 +110,7 @@ if (slots.length) {
   const current = slots.find((t) => hour >= +t.dataset.from && hour < +t.dataset.to);
   if (current) {
     current.classList.add("current");
-    nowPlaying.textContent = current.querySelector(".track-title").textContent + " \u00b7 " + current.querySelector(".track-artist").textContent;
+    nowPlaying.textContent = "Probably in my headphones right now: " + current.querySelector(".track-title").textContent + " \u00b7 " + current.querySelector(".track-artist").textContent;
     loadSlot(current, false);
   }
 }
