@@ -328,7 +328,14 @@
               <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></div>
               <h3 class="h3">Now listening</h3>
             </div>
-            <!-- MUSIC: waiting for Sayem's link -->
+            <div class="content-card player">
+              <p class="now-playing" data-now-playing>Pick a song to play</p>
+              <audio controls preload="none" data-player></audio>
+              <!-- Add songs here: put the file in music/ and copy one <li> per track -->
+              <ol class="track-list" data-playlist>
+                <li><button type="button" class="track" data-src="music/test.mp3"><span class="track-title">Test tone</span><span class="track-artist">Placeholder</span></button></li>
+              </ol>
+            </div>
           </section>
         </article>
 

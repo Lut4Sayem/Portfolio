@@ -89,3 +89,21 @@ if (repoList) {
     })
     .catch(() => {}); // keep the "See my repositories" link
 }
+
+// Now listening: plays the songs listed in [data-playlist] one after another
+const player = document.querySelector("[data-player]");
+const tracks = [...document.querySelectorAll("[data-playlist] .track")];
+const nowPlaying = document.querySelector("[data-now-playing]");
+function playTrack(i) {
+  const t = tracks[i];
+  if (!t) return;
+  tracks.forEach((x) => x.classList.toggle("active", x === t));
+  player.src = t.dataset.src;
+  nowPlaying.textContent = t.querySelector(".track-title").textContent + " \u2014 " + t.querySelector(".track-artist").textContent;
+  player.play().catch(() => {});
+}
+tracks.forEach((t, i) => t.addEventListener("click", () => playTrack(i)));
+if (player) {
+  player.addEventListener("ended", () => playTrack((tracks.findIndex((t) => t.classList.contains("active")) + 1) % tracks.length));
+  player.addEventListener("play", () => { if (!player.getAttribute("src")) playTrack(0); });
+}
