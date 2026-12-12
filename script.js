@@ -90,19 +90,28 @@ if (repoList) {
     .catch(() => {}); // keep the "See my repositories" link
 }
 
-// Now listening: clicking a song plays its YouTube video in the frame above the list
+// Now listening: one YouTube mix per time slot (Dhaka time). The current slot loads in the frame; clicking any slot plays it.
 const player = document.querySelector("[data-player]");
 const nowPlaying = document.querySelector("[data-now-playing]");
-document.querySelectorAll("[data-playlist] .track").forEach((t, _, all) =>
-  t.addEventListener("click", () => {
-    all.forEach((x) => x.classList.toggle("active", x === t));
-    const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.dataset.yt) + "?autoplay=1";
-    frame.title = t.querySelector(".track-title").textContent;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture";
-    frame.allowFullscreen = true;
-    player.replaceChildren(frame);
-    player.hidden = false;
-    nowPlaying.textContent = frame.title + " \u2014 " + t.querySelector(".track-artist").textContent;
-  })
-);
+const slots = [...document.querySelectorAll("[data-playlist] .track")];
+function loadSlot(t, autoplay) {
+  slots.forEach((x) => x.classList.toggle("active", x === t));
+  const frame = document.createElement("iframe");
+  frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.dataset.yt) + (autoplay ? "?autoplay=1" : "");
+  frame.title = t.querySelector(".track-title").textContent;
+  frame.allow = "autoplay; encrypted-media; picture-in-picture";
+  frame.allowFullscreen = true;
+  frame.loading = "lazy";
+  player.replaceChildren(frame);
+  player.hidden = false;
+}
+if (slots.length) {
+  slots.forEach((t) => t.addEventListener("click", () => loadSlot(t, true)));
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Dhaka" }).format(new Date()));
+  const current = slots.find((t) => hour >= +t.dataset.from && hour < +t.dataset.to);
+  if (current) {
+    current.classList.add("current");
+    nowPlaying.textContent = "Playing around this hour in Dhaka: " + current.querySelector(".track-title").textContent;
+    loadSlot(current, false);
+  }
+}
