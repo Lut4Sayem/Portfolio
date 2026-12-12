@@ -330,10 +330,10 @@
             </div>
             <div class="content-card player">
               <p class="now-playing" data-now-playing>Pick a song to play</p>
-              <audio controls preload="none" data-player></audio>
-              <!-- Add songs here: put the file in music/ and copy one <li> per track -->
+              <div class="yt-frame" data-player hidden></div>
+              <!-- Add songs here: one <li> per song, data-yt = the YouTube video ID (the part after watch?v=) -->
               <ol class="track-list" data-playlist>
-                <li><button type="button" class="track" data-src="music/test.mp3"><span class="track-title">Test tone</span><span class="track-artist">Placeholder</span></button></li>
+                <li><button type="button" class="track" data-yt="TODO"><span class="track-title">Test tone</span><span class="track-artist">Placeholder</span></button></li>
               </ol>
             </div>
           </section>

@@ -90,20 +90,19 @@ if (repoList) {
     .catch(() => {}); // keep the "See my repositories" link
 }
 
-// Now listening: plays the songs listed in [data-playlist] one after another
+// Now listening: clicking a song plays its YouTube video in the frame above the list
 const player = document.querySelector("[data-player]");
-const tracks = [...document.querySelectorAll("[data-playlist] .track")];
 const nowPlaying = document.querySelector("[data-now-playing]");
-function playTrack(i) {
-  const t = tracks[i];
-  if (!t) return;
-  tracks.forEach((x) => x.classList.toggle("active", x === t));
-  player.src = t.dataset.src;
-  nowPlaying.textContent = t.querySelector(".track-title").textContent + " \u2014 " + t.querySelector(".track-artist").textContent;
-  player.play().catch(() => {});
-}
-tracks.forEach((t, i) => t.addEventListener("click", () => playTrack(i)));
-if (player) {
-  player.addEventListener("ended", () => playTrack((tracks.findIndex((t) => t.classList.contains("active")) + 1) % tracks.length));
-  player.addEventListener("play", () => { if (!player.getAttribute("src")) playTrack(0); });
-}
+document.querySelectorAll("[data-playlist] .track").forEach((t, _, all) =>
+  t.addEventListener("click", () => {
+    all.forEach((x) => x.classList.toggle("active", x === t));
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.dataset.yt) + "?autoplay=1";
+    frame.title = t.querySelector(".track-title").textContent;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    player.replaceChildren(frame);
+    player.hidden = false;
+    nowPlaying.textContent = frame.title + " \u2014 " + t.querySelector(".track-artist").textContent;
+  })
+);
