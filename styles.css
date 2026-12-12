@@ -122,7 +122,8 @@ article.active { display: block; animation: fade 0.5s ease backwards; }
 .service-text { color: var(--gray); font-size: 14px; font-weight: 300; line-height: 1.6; }
 
 /* Resume */
-.cv-btn { width: max-content; margin-bottom: 25px; }
+.cv-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; }
+.cv-btn { width: max-content; }
 .timeline { margin-bottom: 30px; }
 .title-wrapper { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
 .timeline-list { font-size: 14px; margin-left: 45px; }
