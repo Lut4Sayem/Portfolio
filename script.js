@@ -90,27 +90,34 @@ if (repoList) {
     .catch(() => {}); // keep the "See my repositories" link
 }
 
-// Now listening: one YouTube mix per time slot (Dhaka time); only the current slot is shown, the schedule stays hidden.
+// Now listening: one YouTube mix per time of day (Dhaka hours, [from, to) ); only the current one is shown
+const MIXES = [
+  [0, 5, "1hYlF-t1rx8", "Another Long Night: jazz noir", "What can I get you?"],
+  [5, 6, "_2klTeBHE_c", "Built in Silence: late night jazz noir", "What can I get you?"],
+  [6, 8, "8HPGVCeURlY", "A playlist for a quiet morning", "Ophelia Wilde"],
+  [8, 12, "YboMMWb9DdY", "80s love songs, soft rock ballads", "popsie"],
+  [12, 14, "sgtLyjvKjeo", "Relax: slow rock ballads", "Melancholic Slow Rock AI"],
+  [14, 16, "td6iCrK4MHc", "Peaceful chill acoustic playlist", "Morning Serenity"],
+  [16, 18, "BP6hd5AQFi0", "Songs that make me miss the old days", "Fresh Blossom"],
+  [18, 20, "1v9L9Lxovhc", "The Long Way Home: dark jazz noir", "You Look Tired, Sir"],
+  [20, 23, "CztoJXXoW4U", "1940s, a quiet night above the little town", "Yonder Oldies"],
+  [23, 24, "R5SbuBowtGI", "Old radio, a 1940s rainy night", "Lantern Lane Oldies"]
+];
 const player = document.querySelector("[data-player]");
 const nowPlaying = document.querySelector("[data-now-playing]");
-const slots = [...document.querySelectorAll("[data-playlist] .track")];
-function loadSlot(t, autoplay) {
-  slots.forEach((x) => x.classList.toggle("active", x === t));
-  const frame = document.createElement("iframe");
-  frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.dataset.yt) + (autoplay ? "?autoplay=1" : "");
-  frame.title = t.querySelector(".track-title").textContent;
-  frame.allow = "autoplay; encrypted-media; picture-in-picture";
-  frame.allowFullscreen = true;
-  frame.loading = "lazy";
-  player.replaceChildren(frame);
-  player.hidden = false;
-}
-if (slots.length) {
+if (player) {
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Dhaka" }).format(new Date()));
-  const current = slots.find((t) => hour >= +t.dataset.from && hour < +t.dataset.to);
-  if (current) {
-    current.classList.add("current");
-    nowPlaying.textContent = "Probably in my headphones right now: " + current.querySelector(".track-title").textContent + " \u00b7 " + current.querySelector(".track-artist").textContent;
-    loadSlot(current, false);
+  const mix = MIXES.find(([from, to]) => hour >= from && hour < to);
+  if (mix) {
+    const [, , id, title, channel] = mix;
+    nowPlaying.textContent = "Probably in my headphones right now: " + title + " \u00b7 " + channel;
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id;
+    frame.title = title;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.loading = "lazy";
+    player.replaceChildren(frame);
+    player.hidden = false;
   }
 }
