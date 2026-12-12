@@ -55,3 +55,37 @@ form.addEventListener("submit", (e) => {
       console.error("EmailJS Error:", error);
     });
 });
+
+// Now tab: latest public repositories from the GitHub API (unauthenticated, 60 requests/hour per visitor)
+const repoList = document.querySelector("[data-repo-list]");
+if (repoList) {
+  fetch("https://api.github.com/users/Lut4Sayem/repos?sort=pushed&per_page=20")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((repos) => {
+      const items = repos.filter((r) => !r.fork && !r.archived && !["Lut4Sayem", "Portfolio"].includes(r.name)).slice(0, 4);
+      if (!items.length) return;
+      repoList.replaceChildren(
+        ...items.map((r) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.className = "content-card repo-card";
+          a.href = r.html_url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          const name = document.createElement("span");
+          name.className = "repo-name";
+          name.textContent = r.name;
+          const desc = document.createElement("p");
+          desc.textContent = r.description || "No description yet.";
+          const meta = document.createElement("span");
+          meta.className = "repo-meta";
+          const when = new Date(r.pushed_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+          meta.textContent = [r.language, "Updated " + when].filter(Boolean).join(" \u00b7 ");
+          a.append(name, desc, meta);
+          li.append(a);
+          return li;
+        })
+      );
+    })
+    .catch(() => {}); // keep the "See my repositories" link
+}
