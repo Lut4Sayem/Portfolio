@@ -17,8 +17,8 @@ function showPage(name, scroll) {
 }
 links.forEach((l) =>
   l.addEventListener("click", () => {
-    history.replaceState(null, "", "#" + l.dataset.navLink);
     showPage(l.dataset.navLink, true);
+    try { history.replaceState(null, "", "#" + l.dataset.navLink); } catch {} // fails only inside preview proxies
   })
 );
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1), true));
